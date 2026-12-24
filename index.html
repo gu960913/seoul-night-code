@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05060f">
+  <meta name="color-scheme" content="dark">
+
+  <title>seoul.night.code — I paint Seoul &amp; sound with Python.</title>
+  <meta name="description" content="Free Python code art from Seoul. Terminal ASCII night scenes and sound-reactive line blooms, generated frame by frame from one script. Watch the reels, download the .py, run it yourself.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="seoul.night.code — I paint Seoul &amp; sound with Python.">
+  <meta property="og:description" content="Free Python code art from Seoul: terminal ASCII night scenes and sound-reactive blooms. Watch the reels, download the .py, run it yourself.">
+  <meta property="og:image" content="assets/seoul_namsan_preview_v2.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305060f'/%3E%3Cpath d='M15 21l12 11-12 11' fill='none' stroke='%2340e2ff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='32' y='40' width='17' height='5' rx='2.5' fill='%23ff6cbe'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#gallery">Skip to the gallery</a>
+
+  <!-- ───────────────────────── referral disclosure (top of page) ───────────────────────── -->
+  <aside class="disclosure" id="referral" aria-label="Referral link disclosure">
+    <span class="disclosure__tag">Referral link</span>
+    <p class="disclosure__text" data-bind="referralDisclosure">Referral link disclosure: Some links on this page may be referral links. If you sign up through one, I may receive a small reward at no extra cost to you.</p>
+    <a class="disclosure__link" data-bind="referralLink" href="#" hidden>See referral link ↗</a>
+  </aside>
+
+  <!-- ───────────────────────── header ───────────────────────── -->
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="Back to top">
+      <span class="brand__prompt" aria-hidden="true">~$</span>
+      <span class="brand__name" data-bind="handle">@seoul.night.code</span>
+      <span class="brand__cursor" aria-hidden="true">_</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#gallery">Gallery</a>
+      <a href="#how">How it works</a>
+      <a href="#pro">Pro pack</a>
+      <a class="nav-cta" data-bind="instagramLink" href="https://www.instagram.com/seoul.night.code/" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ───────────────────────── hero ───────────────────────── -->
+    <section class="hero" id="home">
+      <canvas class="hero__stars" id="starfield" aria-hidden="true"></canvas>
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span>python code art · free demo gallery · zero paid tools</p>
+
+          <h1 class="hero__handle">
+            <span class="hero__handle-glow" aria-hidden="true" data-bind="handle">@seoul.night.code</span>
+            <span class="hero__handle-text" data-bind="handle">@seoul.night.code</span>
+          </h1>
+
+          <p class="hero__tagline" data-bind="tagline">"I paint Seoul &amp; sound with Python."</p>
+
+          <p class="hero__lead">
+            Seven-second loops of neon, written as text. One script draws N Seoul Tower with 2,880 characters
+            and no images. Another listens to its own synthesised music and blooms into flowers, fireworks and snow.
+            Watch them here, then take the <code>.py</code> for free.
+          </p>
+
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#gallery">
+              <span aria-hidden="true">▸</span> Browse the gallery
+            </a>
+            <button class="btn btn--ghost" type="button" data-open-work="01">
+              <span aria-hidden="true">▶</span> Play reel #01
+            </button>
+          </div>
+
+          <dl class="hero__stats">
+            <div><dt>free scripts</dt><dd>2</dd></div>
+            <div><dt>frames per second</dt><dd>60</dd></div>
+            <div><dt>samples in the audio</dt><dd>0</dd></div>
+            <div><dt>cost to run</dt><dd>$0</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero__term" aria-hidden="true">
+          <div class="terminal">
+            <div class="terminal__bar">
+              <span class="tl tl--r"></span><span class="tl tl--y"></span><span class="tl tl--g"></span>
+              <span class="terminal__title">zsh — ~/seoul.night.code</span>
+            </div>
+            <div class="terminal__body">
+              <div class="term-cmd">
+                <span class="term-prompt">➜</span>
+                <span class="term-path">~/seoul.night.code</span>
+                <span class="term-typed" id="term-typed"></span><span class="term-caret" id="term-caret"></span>
+              </div>
+
+              <div class="term-out" data-term-out="0">
+                <pre class="term-art"><span class="c-dim">     ✦        ·       </span><span class="c-white">✦</span>
+<span class="c-cyan">              ▄</span>
+<span class="c-cyan">              █</span>
+<span class="c-violet">          ▄▄▄▄█▄▄▄▄</span>
+<span class="c-violet">          ▀███████▀</span>
+<span class="c-pink">              █</span>  <span class="c-dim">·</span>
+<span class="c-pink">              █</span>
+<span class="c-gold">              █</span>
+<span class="c-cyan">  ≈≈≈</span><span class="c-blue">≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈</span><span class="c-cyan">≈≈≈</span>
+<span class="c-dim">  HAN RIVER · 72 × 40 chars · truecolor · loop 7.0 s</span></pre>
+                <p class="term-status"><span class="term-ok">●</span> rendering frame <span id="term-frame">064 / 210</span> <span class="c-dim">— Ctrl+C to stop</span></p>
+              </div>
+
+              <div class="term-out" data-term-out="1" hidden>
+                <pre class="term-art"><span class="c-dim">  band      level     maps to</span>
+<span class="c-gold">  low </span> 0.79  <span class="c-gold">████████</span><span class="c-dim">░░</span>  <span class="c-dim">→</span> <span class="c-gold">embers + bloom radius</span>
+<span class="c-pink">  mid </span> 0.90  <span class="c-pink">█████████</span><span class="c-dim">░</span>  <span class="c-dim">→</span> <span class="c-pink">petals + spiral</span>
+<span class="c-cyan">  high</span> 1.00  <span class="c-cyan">██████████</span>  <span class="c-dim">→</span> <span class="c-cyan">snow + aurora</span>
+<span class="c-dim">  frame 218 / 450 · 60 fps · 1080 × 1920 · stereo AAC</span></pre>
+                <p class="term-status"><span class="term-ok">●</span> fft 2048 <span class="c-dim">· real audio · 100 BPM</span></p>
+              </div>
+            </div>
+          </div>
+          <div class="term-glow" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── gallery ───────────────────────── -->
+    <section class="gallery" id="gallery">
+      <header class="section-head">
+        <p class="kicker">// the gallery</p>
+        <h2>Two live reels. One script each.</h2>
+        <p class="section-lead">
+          Every pixel is computed, not captured. Open a piece to play the actual reel, read the core of its code,
+          and copy the command that runs it. Both scripts are free downloads — plain <code>.py</code> files, no sign-up.
+        </p>
+      </header>
+
+      <div class="cards">
+        <!-- #01 -->
+        <article class="card card--cyan" id="work-01">
+          <button class="card__media" type="button" data-open-work="01" aria-label="Play reel #01, Seoul Night (Namsan and Han River)">
+            <img src="assets/seoul_namsan_preview_v2.png" alt="ASCII-style neon night view of N Seoul Tower above the Han River with 3D parallax city layers, a crescent moon, fireworks and a VS Code window of seoul_namsan_v2.py below." width="1080" height="1920" loading="lazy" decoding="async">
+            <span class="card__shade" aria-hidden="true"></span>
+            <span class="card__num-badge">#01</span>
+            <span class="card__free-badge">FREE .PY</span>
+            <span class="card__play" aria-hidden="true"><span class="card__play-icon">▶</span><span class="card__play-text">Play with sound</span></span>
+            <span class="card__meta-line" aria-hidden="true">1080 × 1920 · 60 fps · stereo audio · 7.5 s loop</span>
+          </button>
+
+          <div class="card__body">
+            <p class="card__kicker">3d parallax · 60 fps</p>
+            <h3 class="card__title">Seoul Night <span>Namsan &amp; Han River · 60fps 3D</span></h3>
+            <p class="card__desc">
+              A 90 × 48 character postcard of Seoul after dark, rendered as a 60 fps 3D-parallax reel with its own
+              synthesised stereo soundtrack: a push-in over the Han River, neon bursts and beat-synced fireworks at
+              N Seoul Tower, then petals spiralling past the lens. No images, no samples — one <code>.py</code>.
+              The free 72 × 40 terminal edition is the download below.
+            </p>
+            <ul class="chips" aria-label="Tags">
+              <li>Python 3</li><li>60 fps</li><li>3D parallax</li><li>synth stereo audio</li><li>90 × 48 chars</li>
+            </ul>
+            <div class="card__actions">
+              <button class="btn btn--primary btn--sm" type="button" data-open-work="01"><span aria-hidden="true">▶</span> Watch &amp; inspect</button>
+              <a class="btn btn--ghost btn--sm" href="assets/seoul_namsan_ascii.py" download="seoul_namsan_ascii.py"><span aria-hidden="true">↓</span> Free Download (.py)</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- #02 -->
+        <article class="card card--pink" id="work-02">
+          <button class="card__media" type="button" data-open-work="02" aria-label="Play reel #02, Sound Wave to Bloom, with audio">
+            <img src="assets/music_wave_preview_pickle.png" alt="Sound-reactive code art: a circular bloom of flower glyphs, a cyan waveform ribbon and spectrum bars, above a code window of music_wave_art.py." width="1080" height="1920" loading="lazy" decoding="async">
+            <span class="card__shade" aria-hidden="true"></span>
+            <span class="card__num-badge">#02</span>
+            <span class="card__free-badge">FREE .PY</span>
+            <span class="card__play" aria-hidden="true"><span class="card__play-icon">▶</span><span class="card__play-text">Play with sound</span></span>
+            <span class="card__meta-line" aria-hidden="true">1080 × 1920 · 7.5 s loop · 60 fps · stereo audio</span>
+          </button>
+
+          <div class="card__body">
+            <p class="card__kicker">real audio · 60 fps</p>
+            <h3 class="card__title">Sound Wave → Bloom <span>60fps Real Audio</span></h3>
+            <p class="card__desc">
+              A lo-fi music-box track is synthesised from sine waves in code, then read back with a real FFT at
+              60 frames per second. Bass lights the embers and opens the bloom, mids grow petals and spiral arms,
+              highs scatter snowflakes and an aurora. Zero samples, zero copyrighted audio.
+            </p>
+            <ul class="chips" aria-label="Tags">
+              <li>numpy</li><li>Pillow</li><li>ffmpeg</li><li>60 fps</li><li>synthesised audio</li>
+            </ul>
+            <div class="card__actions">
+              <button class="btn btn--primary btn--sm" type="button" data-open-work="02"><span aria-hidden="true">▶</span> Watch &amp; inspect</button>
+              <a class="btn btn--ghost btn--sm" href="assets/music_wave_art.py" download="music_wave_art.py"><span aria-hidden="true">↓</span> Free Download (.py)</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- #03 coming soon -->
+        <article class="card card--soon" id="work-03" aria-label="Coming soon: Your Photo to Code Art">
+          <div class="soon__visual" aria-hidden="true">
+            <pre class="soon__ascii">
+<span class="c-dim">  ┌──────────────┐        </span>
+<span class="c-cyan">  │  YOUR PHOTO  │</span> <span class="c-dim">  ▸  </span><span class="c-pink">╭─◆─╮</span>
+<span class="c-cyan">  │   .jpg/.png  │</span> <span class="c-dim">  ▸  </span><span class="c-violet">│ ◆ │</span> <span class="c-gold">✦</span>
+<span class="c-dim">  └──────────────┘        </span><span class="c-pink">╰─◆─╯</span>
+<span class="c-dim">   any picture   →   text of light</span></pre>
+            <span class="soon__badge">COMING SOON</span>
+          </div>
+          <div class="card__body">
+            <p class="card__kicker">#03 · in the lab</p>
+            <h3 class="card__title">Your Photo → Code Art</h3>
+            <p class="card__desc">
+              Send a portrait, a pet, a skyline — and it comes back as a grid of characters that glow, drift and
+              loop as a reel. The next piece in the gallery; the preview and the free script will land right here.
+            </p>
+            <div class="soon__bar" role="img" aria-label="Progress: in development"><span></span></div>
+            <div class="card__actions">
+              <a class="btn btn--ghost btn--sm" data-bind="instagramLink" href="https://www.instagram.com/seoul.night.code/" target="_blank" rel="noopener"><span aria-hidden="true">◎</span> Follow for the drop</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── how it works ───────────────────────── -->
+    <section class="how" id="how">
+      <header class="section-head section-head--tight">
+        <p class="kicker">// how it works</p>
+        <h2>Reel → keyword → script → your terminal.</h2>
+      </header>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step__no">01</span>
+          <h3>Watch a reel</h3>
+          <p>Each piece first appears as a 7-second loop on Instagram. What you see on the reel is the script's own output, frame for frame.</p>
+        </li>
+        <li class="step">
+          <span class="step__no">02</span>
+          <h3>Comment a keyword</h3>
+          <p><code>SEOUL</code> for the night skyline, <code>BLOOM</code> for the sound-reactive flowers. A human — me — sends the download link to your DMs. Follow first so it lands in your main inbox.</p>
+        </li>
+        <li class="step">
+          <span class="step__no">03</span>
+          <h3>Run it, break it, own it</h3>
+          <p>Save the <code>.py</code>, run it with <code>python3</code>, change a constant, watch the city recolour itself. The code is yours to learn from and remix for personal projects.</p>
+        </li>
+      </ol>
+
+      <p class="how__note">
+        Prefer not to comment? Every script is also one click away right on this page — the gallery cards above are
+        the same free downloads. No account, no email, no checkout.
+      </p>
+    </section>
+  </main>
+
+  <!-- ───────────────────────── footer ───────────────────────── -->
+  <footer class="site-footer" id="pro">
+    <div class="footer-grid">
+      <div class="footer-col footer-col--brand">
+        <p class="footer-logo" data-bind="handle">@seoul.night.code</p>
+        <p class="footer-note">
+          <strong>Free demo gallery.</strong> Everything on this page is free to watch, and both scripts are free to
+          download and run. There is no cart, no payment button and no checkout code on this site — it is a
+          personal, non-commercial gallery hosted on a free static plan.
+        </p>
+        <p class="footer-note footer-note--dim">Built from plain HTML, CSS and one small JS file. No cookies, no trackers, no analytics.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Pro pack <span class="tag-out">external</span></h4>
+        <p>
+          The extras — the 9:16 reel renderer, hi-res stills and additional city scenes — live as a separate paid
+          pack outside this site, sold and delivered by Gumroad. Nothing is on sale yet; this link is a placeholder.
+        </p>
+        <a class="foot-link" data-bind="gumroadLink" href="https://gumroad.com/YOUR_HANDLE" target="_blank" rel="noopener nofollow">Pro pack on Gumroad <span aria-hidden="true">↗</span></a>
+        <p class="fineprint">placeholder link — update <code>SITE_CONFIG.gumroadUrl</code></p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Referral link</h4>
+        <p data-bind="referralDisclosure">
+          Referral link disclosure: Some links on this page may be referral links. If you sign up through one, I may
+          receive a small reward at no extra cost to you.
+        </p>
+        <p class="fineprint">Disclosure slot prepared for FTC / Korea Fair Trade Commission guidance. It becomes a live link via <code>SITE_CONFIG.referralUrl</code>.</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> <span data-bind="handle">@seoul.night.code</span> · painted in Python</span>
+      <a href="#top" class="footer-top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <!-- ───────────────────────── work lightbox / modal ───────────────────────── -->
+  <div class="modal" id="work-modal" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+
+    <div class="modal__window" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+      <div class="modal__bar">
+        <span class="tl tl--r" aria-hidden="true"></span><span class="tl tl--y" aria-hidden="true"></span><span class="tl tl--g" aria-hidden="true"></span>
+        <span class="modal__path" id="modal-path">~/seoul.night.code/#01</span>
+        <button class="modal__close" type="button" data-close-modal aria-label="Close (Esc)">✕</button>
+      </div>
+
+      <div class="modal__grid">
+        <div class="modal__stage">
+          <div class="modal__phone">
+            <video id="modal-video" class="modal__video" playsinline loop controls preload="none" muted></video>
+          </div>
+          <p class="modal__stage-note" id="modal-stage-note"></p>
+        </div>
+
+        <div class="modal__info">
+          <p class="card__kicker" id="modal-kicker">#01</p>
+          <h2 class="modal__title" id="modal-title">Seoul Night</h2>
+          <p class="modal__sub" id="modal-sub"></p>
+          <p class="modal__desc" id="modal-desc"></p>
+
+          <dl class="modal__specs" id="modal-specs"></dl>
+
+          <div class="snippet">
+            <div class="snippet__head">
+              <span class="snippet__dots" aria-hidden="true"></span>
+              <span class="snippet__file" id="modal-snippet-file">seoul_namsan_ascii.py</span>
+              <span class="snippet__tag">core snippet</span>
+            </div>
+            <pre class="snippet__code" tabindex="0" aria-label="Core code snippet"><code id="modal-snippet"></code></pre>
+          </div>
+
+          <div class="modal__actions">
+            <button class="btn btn--primary btn--sm" type="button" id="modal-copy"><span aria-hidden="true">⧉</span> Copy Run Command</button>
+            <a class="btn btn--ghost btn--sm" id="modal-download" href="#" download><span aria-hidden="true">↓</span> Free Download (.py)</a>
+          </div>
+
+          <p class="runline"><span class="runline__prompt" aria-hidden="true">$</span> <code id="modal-run">python3 seoul_namsan_ascii.py</code></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <p class="noscript-note">JavaScript is off, so the reel player and Copy button are unavailable — the preview images and the free <code>.py</code> downloads above still work.</p>
+  </noscript>
+</body>
+</html>
