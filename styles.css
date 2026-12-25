@@ -846,6 +846,18 @@ main > section:not(.hero) { padding: clamp(56px, 8vw, 110px) clamp(16px, 4vw, 44
   color: var(--dim);
 }
 .footer-top { color: var(--muted); }
+.footer-banner {
+  max-width: var(--maxw);
+  margin: 16px auto 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--dim);
+  text-align: center;
+  word-break: keep-all;
+}
+.footer-banner a { color: var(--gold); word-break: break-all; }
+.footer-banner a:hover { color: var(--cyan); }
 
 /* ── modal / lightbox ──────────────────────────────────────────────────── */
 .modal {

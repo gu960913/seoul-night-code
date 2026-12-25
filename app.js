@@ -19,8 +19,8 @@ const SITE_CONFIG = {
   /* 외부 Pro Pack 판매처 (Gumroad). 사이트 안에는 결제 코드가 없습니다. */
   gumroadUrl: "https://gumroad.com/YOUR_HANDLE",
 
-  /* 추천·제휴 링크가 생기면 여기에 주소를 넣으면 첫머리 안내 줄에 링크가 붙습니다. */
-  referralUrl: "",
+  /* 추천·제휴 링크. 채우면 첫머리 안내 줄에 링크가 붙습니다. (2026-12-26 Pickle 초대링크 입력) */
+  referralUrl: "https://pickle.com/i/GDK3YXNXVTX6",
 
   /* 첫머리 공정위·FTC 기준 대가성 안내 문구 (referralUrl이 비어 있어도 항상 표시) */
   referralDisclosure:
