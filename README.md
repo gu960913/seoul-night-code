@@ -4,7 +4,7 @@
 - `index.html` + `styles.css` + `app.js` + `assets/` 만으로 도는 **빌드 없는 정적 사이트**입니다. Vercel·GitHub Pages 어디에든 폴더째 올리면 그대로 동작합니다.
 - 다크 네온 터미널 감성. 히어로(`@seoul.night.code` / `"I paint Seoul & sound with Python."`), 작품 카드 2개 + #03 Coming Soon 카드, 작품 클릭 시 라이트박스(실제 릴스 영상 재생 + 핵심 코드 스니펫 + **Copy Run Command**), 방법 안내, 푸터 순서입니다.
 - **결제 코드 없음**: 장바구니·체크아웃·가격 버튼이 사이트 안에 없습니다. Pro Pack은 푸터의 외부 Gumroad 링크(placeholder `https://gumroad.com/YOUR_HANDLE`)뿐이며, 그 이유는 Vercel Hobby 약관 제4조(개인·비상업 전용) 때문입니다.
-- **대가성 표시 자리**: 페이지 맨 위 `Referral link` 스트립과 푸터 맨 아래 1줄 배너에 공정위/FTC 기준 안내 문구가 있습니다. `SITE_CONFIG.referralUrl`을 채웠고(2026-12-26), 그 자리에 링크가 붙습니다.
+- **대가성 표시 자리**: 페이지 맨 위 `Referral link` 스트립과 푸터 맨 아래 1줄 배너에 공정위/FTC 기준 안내 문구가 있습니다. `SITE_CONFIG.referralUrl`은 2026-12-26에 채웠으나 Pickle 초대장이 모두 소진되어 2026-12-29에 비웠고, 이제 그 자리에 `SITE_CONFIG.referralStatus`의 마감 안내 문구(`Pickle invite link: currently full (all invites used) as of 2026-12-29.`)가 표시됩니다.
 
 ## 핸들·링크 바꾸는 곳 (한 곳)
 `app.js` 맨 위 `SITE_CONFIG`:
@@ -15,7 +15,8 @@ const SITE_CONFIG = {
   tagline: '"I paint Seoul & sound with Python."',
   instagramUrl: "https://www.instagram.com/seoul.night.code/",  // ← 핸들 바꾸면 같이
   gumroadUrl: "https://gumroad.com/YOUR_HANDLE",                 // Pro pack 외부 링크
-  referralUrl: "https://pickle.com/i/GDK3YXNXVTX6",              // 추천 링크 (2026-12-26 입력)
+  referralUrl: "",                                              // 2026-12-26 입력, 2026-12-29 모든 초대장 소진으로 마감되어 비움
+  referralStatus: "Pickle invite link: currently full (all invites used) as of 2026-12-29.",
   referralDisclosure: "Referral link disclosure: ...",
 };
 ```
@@ -49,4 +50,4 @@ const SITE_CONFIG = {
 
 ---
 
-Built with Pickle AI assistant — try it here: https://pickle.com/i/GDK3YXNXVTX6 (code: GDK3YXNXVTX6, referral link)
+Built with Pickle AI assistant. Pickle invite link: currently full (all invites used) as of 2026-12-29.

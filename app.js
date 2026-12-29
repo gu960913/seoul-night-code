@@ -19,8 +19,12 @@ const SITE_CONFIG = {
   /* 외부 Pro Pack 판매처 (Gumroad). 사이트 안에는 결제 코드가 없습니다. */
   gumroadUrl: "https://gumroad.com/YOUR_HANDLE",
 
-  /* 추천·제휴 링크. 채우면 첫머리 안내 줄에 링크가 붙습니다. (2026-12-26 Pickle 초대링크 입력) */
-  referralUrl: "https://pickle.com/i/GDK3YXNXVTX6",
+  /* 추천·제휴 링크. 채우면 첫머리 안내 줄에 링크가 붙습니다.
+     2026-12-26 Pickle 초대링크 입력, 2026-12-29 모든 초대장 소진으로 마감되어 링크 비움 */
+  referralUrl: "",
+
+  /* 추천 링크가 없을 때(마감 등) 첫머리 안내 줄에 링크 대신 보여 줄 상태 문구 */
+  referralStatus: "Pickle invite link: currently full (all invites used) as of 2026-12-29.",
 
   /* 첫머리 공정위·FTC 기준 대가성 안내 문구 (referralUrl이 비어 있어도 항상 표시) */
   referralDisclosure:
@@ -148,6 +152,7 @@ function bindConfig() {
   });
 
   const referralLinks = $$('[data-bind="referralLink"]');
+  const referralStatus = $$('[data-bind="referralStatus"]');
   const refUrl = (cfg.referralUrl || "").trim();
   referralLinks.forEach((el) => {
     if (refUrl) {
@@ -155,6 +160,15 @@ function bindConfig() {
       el.hidden = false;
     } else {
       el.removeAttribute("href");
+      el.hidden = true;
+    }
+  });
+  referralStatus.forEach((el) => {
+    const msg = (cfg.referralStatus || "").trim();
+    if (!refUrl && msg) {
+      el.textContent = msg;
+      el.hidden = false;
+    } else {
       el.hidden = true;
     }
   });

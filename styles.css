@@ -116,6 +116,7 @@ ol, ul { padding: 0; list-style: none; }
 }
 .disclosure__text { max-width: 860px; }
 .disclosure__link { color: var(--gold); white-space: nowrap; }
+.disclosure__status { color: var(--gold); }
 
 /* ── header ────────────────────────────────────────────────────────────── */
 .site-header {
